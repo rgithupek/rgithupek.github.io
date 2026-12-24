@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>京东影视_京东影视会员礼包_京东影视客厅观影方案</title>
+<meta name="description" content="京东影视是面向家庭客厅的影视观影与会员礼包服务，提供片单推荐、会员权益、设备联动与客厅改造建议，让大屏观影更省心。">
+<meta name="keywords" content="京东影视,京东影视会员礼包,京东影视客厅观影方案">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#12459c;
+  --accent:#ff6a3d;
+  --ink:#17202e;
+  --ink-2:#3c4759;
+  --muted:#68738a;
+  --line:#e2e8f2;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(23,32,46,.08);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{margin:0;padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.15rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.site-head{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{
+  display:flex;align-items:center;gap:1rem;
+  min-height:4.2rem;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand-deep);white-space:nowrap;
+  display:flex;align-items:center;gap:.45rem;
+}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav{margin-left:auto}
+.nav-list{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:10px;
+  color:var(--ink-2);font-size:.94rem;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#eaf2ff;color:var(--brand-deep);text-decoration:none}
+.nav-toggle{
+  display:none;margin-left:auto;
+  width:2.75rem;height:2.75rem;border-radius:12px;
+  border:1px solid var(--line);background:#fff;cursor:pointer;
+  align-items:center;justify-content:center;flex-direction:column;gap:.3rem;
+}
+.nav-toggle span{display:block;width:1.15rem;height:2px;background:var(--ink-2);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* buttons */
+.btn{
+  display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:.72rem 1.4rem;border-radius:999px;text-align:center;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 8px 20px rgba(31,111,235,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(31,111,235,.34);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-deep);border:1.5px solid #c9dcfb}
+.btn-ghost:hover{background:#eef4ff;transform:translateY(-2px);text-decoration:none}
+.btn:active{transform:translateY(0)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%,rgba(255,106,61,.16),transparent 60%),
+    radial-gradient(760px 420px at 6% 110%,rgba(31,111,235,.18),transparent 62%),
+    linear-gradient(180deg,#ffffff,#f0f5ff 78%);
+  padding:3.4rem 0 3.8rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#e7f0ff;color:var(--brand-deep);
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;
+  padding:.34rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+h1{
+  font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.28;margin:0 0 1rem;
+  letter-spacing:.01em;
+}
+h1 em{font-style:normal;color:var(--brand);}
+.hero p.lead{font-size:1.03rem;color:var(--ink-2);margin:0 0 1.6rem;max-width:36rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:34rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;transition:transform .2s,box-shadow .2s}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.32rem;color:var(--brand-deep);line-height:1.3}
+.stat span{font-size:.82rem;color:var(--muted)}
+.hero-figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 22px 50px rgba(23,32,46,.18)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;
+  background:rgba(255,255,255,.94);border-radius:12px;
+  padding:.6rem .9rem;font-size:.82rem;color:var(--ink-2);
+  box-shadow:var(--shadow);
+}
+.hero-badge b{color:var(--brand-deep)}
+
+/* section base */
+section{padding:3.6rem 0}
+.sec-head{max-width:44rem;margin:0 auto 2.2rem;text-align:center}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 .7rem;line-height:1.35}
+.sec-head p{color:var(--muted);margin:0;font-size:.98rem}
+h3{font-size:1.1rem;margin:0 0 .55rem;line-height:1.45}
+
+/* value cards */
+.cards-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem 1.4rem;transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9dcfb}
+.card .ico{
+  width:2.9rem;height:2.9rem;border-radius:12px;display:grid;place-items:center;
+  background:#eaf2ff;color:var(--brand-deep);font-size:1.3rem;margin-bottom:.9rem;
+}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .tagline{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.05em;margin-bottom:.35rem}
+
+/* filter + list */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-bottom:1.8rem;
+}
+.chip{
+  border:1.5px solid #d6e2f6;background:#fff;color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{background:#eef4ff;border-color:#b9cff5}
+.chip[aria-pressed="true"],.chip.is-active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,111,235,.25)}
+.search-box{
+  position:relative;flex:1 1 16rem;max-width:20rem;
+}
+.search-box input{
+  width:100%;padding:.6rem 1rem .6rem 2.3rem;border-radius:999px;
+  border:1.5px solid #d6e2f6;font:inherit;font-size:.92rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,111,235,.16)}
+.search-box::before{
+  content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1.05rem;line-height:1;
+}
+.empty{text-align:center;color:var(--muted);padding:2rem 1rem;grid-column:1/-1}
+
+.film-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+.film{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.film:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.film .thumb{position:relative;overflow:hidden;background:#dbe6f7}
+.film .thumb img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s ease}
+.film:hover .thumb img{transform:scale(1.06)}
+.film .badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(18,69,156,.92);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:8px;letter-spacing:.04em;
+}
+.film-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
+.film-body h3{margin:0;font-size:1.02rem}
+.film-body p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.meta-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.15rem}
+.pill{font-size:.74rem;background:#f1f5fc;color:#54617a;padding:.18rem .55rem;border-radius:6px}
+.film-actions{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.75rem}
+.mini{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font:inherit;font-size:.82rem;font-weight:600;padding:.36rem .7rem;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.mini:hover{background:#eef4ff;border-color:#b9cff5;color:var(--brand-deep)}
+.mini.is-on{background:#e7f0ff;border-color:var(--brand);color:var(--brand-deep)}
+.mini.like.is-on{background:#fff2ed;border-color:var(--accent);color:#c94418}
+.like-count{font-variant-numeric:tabular-nums}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;counter-reset:step}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.2rem;position:relative;transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.5rem;font-weight:800;color:#c7dbff;display:block;margin-bottom:.4rem;letter-spacing:.04em;
+}
+.step h3{font-size:1rem}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2)}
+
+/* split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.checklist li{
+  display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;
+  border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--ink-2);
+}
+.checklist li:last-child{border-bottom:0}
+.checklist .tick{
+  flex:0 0 auto;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:#e7f0ff;color:var(--brand-deep);display:grid;place-items:center;
+  font-size:.78rem;font-weight:800;margin-top:.22rem;
+}
+
+/* faq */
+.faq-list{max-width:52rem;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.faq{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:700;
+  padding:1.05rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--ink);
+}
+.faq-q:hover{background:#f7faff}
+.faq-q .sign{flex:0 0 auto;color:var(--brand);font-weight:800;font-size:1.15rem;transition:transform .25s}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .32s ease,padding .32s ease}
+.faq-a p{margin:0;color:var(--ink-2);font-size:.94rem;padding-bottom:1.1rem}
+.faq-a.open{max-height:26rem;padding-top:.2rem}
+
+/* cta band */
+.cta-band{
+  background:linear-gradient(135deg,#12459c,#1f6feb 60%,#3d8bfd);
+  color:#fff;border-radius:24px;padding:2.6rem 1.6rem;text-align:center;
+  box-shadow:0 18px 40px rgba(18,69,156,.26);
+}
+.cta-band h2{margin:0 0 .8rem;font-size:clamp(1.35rem,3vw,1.95rem);color:#fff}
+.cta-band p{margin:0 auto 1.5rem;max-width:40rem;color:#dce9ff;font-size:.96rem}
+.cta-band .btn-ghost{background:#fff;color:var(--brand-deep);border-color:#fff}
+
+/* footer */
+.site-foot{background:#12203a;color:#b9c7de;padding:3rem 0 1.6rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.site-foot .logo{color:#fff;margin-bottom:.8rem}
+.site-foot p{font-size:.88rem;color:#93a4c0;margin:0 0 .8rem}
+.foot-col h3{font-size:.95rem;color:#fff;margin:0 0 .9rem}
+.foot-col li{margin-bottom:.5rem}
+.foot-col a{color:#b9c7de;font-size:.88rem}
+.foot-col a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2.2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#8497b5;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:#17202e;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.28);z-index:120;
+  opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--brand-deep);cursor:pointer;
+  display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:100;
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.to-top:hover{background:#eef4ff}
+
+/* 1024 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .hero-figure{order:2}
+  .hero p.lead{max-width:none}
+  .cards-3,.film-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  section{padding:3rem 0}
+}
+/* 768 */
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav{width:100%;margin-left:0;display:none;padding-bottom:.9rem}
+  .nav.open{display:block}
+  .head-inner{flex-wrap:wrap;padding-top:.7rem;padding-bottom:.4rem}
+  .nav-list{flex-direction:column;gap:.15rem}
+  .nav-list a{padding:.65rem .8rem;border-radius:10px}
+  .hero{padding:2.2rem 0 2.6rem}
+  .hero-stats{grid-template-columns:1fr 1fr;max-width:none}
+  .cards-3,.film-grid,.steps,.split{grid-template-columns:1fr}
+  .split{gap:1.6rem}
+  .sec-head{margin-bottom:1.6rem}
+  .filter-bar{justify-content:flex-start}
+  .search-box{max-width:none;flex-basis:100%}
+  .foot-grid{grid-template-columns:1fr;gap:1.6rem}
+  .cta-band{padding:2rem 1.1rem;border-radius:18px}
+  .site-foot{padding:2.2rem 0 1.2rem}
+  section{padding:2.4rem 0}
+  .hero-figure,.split figure{border-radius:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top" aria-label="京东影视首页"><span class="dot" aria-hidden="true"></span>京东影视</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul class="nav-list">
+        <li><a href="#advantages">品牌优势</a></li>
+        <li><a href="#playlist">精选片单</a></li>
+        <li><a href="#process">观影流程</a></li>
+        <li><a href="#living">客厅方案</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">家庭大屏观影 · 会员礼包 · 设备联动</span>
+        <h1 id="hero-title">京东影视，把客厅变成<em>家庭影院</em>的那一块屏</h1>
+        <p class="lead">京东影视围绕“看什么、怎么看、在哪看”提供完整的客厅观影方案：精选片单持续更新，京东影视会员礼包按需组合，电视、盒子与投影一键联动，让一家人围坐大屏的夜晚更省心、更有意思。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#playlist">查看本月精选片单</a>
+          <a class="btn btn-ghost" href="#process">了解观影流程</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>6000+</b><span>年度更新片目</span></div>
+          <div class="stat"><b>4K</b><span>超高清画质点播</span></div>
+          <div class="stat"><b>12 类</b><span>家庭观影场景</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1000&q=80" alt="家庭客厅中的大屏幕电视正在播放影视内容，沙发与导演椅环绕其旁" loading="eager" width="1000" height="750">
+        <figcaption class="hero-badge">京东影视客厅观影方案 · 大屏点播 <b>4K HDR</b></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 优势 -->
+  <section id="advantages" aria-labelledby="adv-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="adv-title">为什么家庭用户选择京东影视</h2>
+        <p>从内容组织到会员权益，再到设备与网络环境，京东影视把分散的观影环节收敛为一条清晰的路径，减少反复切换与试错。</p>
+      </div>
+      <div class="cards-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">◈</div>
+          <p class="tagline">内容组织</p>
+          <h3>片单按场景编排</h3>
+          <p>周末亲子、深夜独享、朋友聚会、长辈怀旧四大场景各自成单，避免在海量片库中反复翻找。京东影视的编辑团队每周三更新主推片单，节日档期提前上线合家欢专题。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◉</div>
+          <p class="tagline">会员权益</p>
+          <h3>京东影视会员礼包灵活组合</h3>
+          <p>京东影视会员礼包支持按月、按季与年度多种周期，也提供家庭共享名额。礼包内的权益集中在点播折扣、高清画质与多端登录，不强行捆绑与观影无关的服务。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <p class="tagline">设备联动</p>
+          <h3>多端续播不打断</h3>
+          <p>手机端找到的影片，回到客厅大屏即可从上一处继续播放。京东影视客厅观影方案覆盖电视、电视盒子、投影与手机投屏，进度、收藏与观看记录自动同步。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">▤</div>
+          <p class="tagline">网络体验</p>
+          <h3>画质自适应调节</h3>
+          <p>依据家庭宽带的实时波动，播放器在清晰度与流畅度之间自动平衡，避免缓冲卡顿。开启 4K 档位前会提示当前带宽状态，让用户自行决定是否切换。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">☾</div>
+          <p class="tagline">健康观影</p>
+          <h3>护眼与时长提醒</h3>
+          <p>提供暗光模式、色温调节与每 60 分钟一次的休息提示，帮助家庭把控孩子的连续观看时长。夜间观影可自动压低界面亮度，减少对眼睛的负担。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✦</div>
+          <p class="tagline">服务保障</p>
+          <h3>激活与售后有迹可循</h3>
+          <p>会员礼包激活后权益即时生效，遇到登录异常或设备绑定失败，可通过服务入口提交问题并查看处理进度，避免在多个页面之间来回查找。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 片单筛选 -->
+  <section id="playlist" aria-labelledby="pl-title" style="background:linear-gradient(180deg,#f0f5ff,#f5f8fd)">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pl-title">京东影视本月精选片单</h2>
+        <p>用标签筛选或搜索片名，快速找到适合今晚一起看的内容。点击“想看”可收藏，点击“点赞”会记录你的偏好。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="片单筛选">
+        <div class="search-box">
+          <label for="filmSearch" class="sr-only" style="position:absolute;left:-9999px">搜索片单</label>
+          <input type="search" id="filmSearch" placeholder="搜索片名、类型或导演" autocomplete="off">
+        </div>
+        <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="film" aria-pressed="false">院线大片</button>
+        <button class="chip" type="button" data-filter="drama" aria-pressed="false">剧集</button>
+        <button class="chip" type="button" data-filter="doc" aria-pressed="false">纪录片</button>
+        <button class="chip" type="button" data-filter="family" aria-pressed="false">亲子动画</button>
+      </div>
+
+      <div class="film-grid" id="filmGrid">
+        <article class="film" data-cat="film" data-title="长夜将尽 悬疑 主创 林知远 院线大片">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="影院银幕前的一排座椅，暖色灯光下正在放映院线大片" loading="lazy" width="800" height="500">
+            <span class="badge">院线大片</span>
+          </div>
+          <div class="film-body">
+            <h3>长夜将尽</h3>
+            <p>一桩旧案牵出小镇往事，导演林知远以冷峻镜头还原三段被时间掩埋的真相，适合喜欢推理氛围的观众。</p>
+            <div class="meta-row"><span class="pill">悬疑</span><span class="pill">118 分钟</span><span class="pill">4K</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="86"><span aria-hidden="true">♥</span><span class="like-count">86</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="film" data-title="山海有信 都市 情感 院线大片 陈叙 导演">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=80" alt="城市夜色中的高楼与车流，对应都市情感院线大片《山海有信》" loading="lazy" width="800" height="500">
+            <span class="badge">院线大片</span>
+          </div>
+          <div class="film-body">
+            <h3>山海有信</h3>
+            <p>两代人在海边小城的重逢与告别，导演陈叙用克制的对白写出一段关于选择的都市情感故事。</p>
+            <div class="meta-row"><span class="pill">都市情感</span><span class="pill">104 分钟</span><span class="pill">杜比音效</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="72"><span aria-hidden="true">♥</span><span class="like-count">72</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="drama" data-title="灯下长巷 剧集 年代 悬疑 编剧 苏黎">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="夜晚亮着暖灯的老巷口，对应年代剧集《灯下长巷》的场景" loading="lazy" width="800" height="500">
+            <span class="badge">剧集</span>
+          </div>
+          <div class="film-body">
+            <h3>灯下长巷</h3>
+            <p>十二集年代群像剧，编剧苏黎以一条老巷为线索，讲述三家邻居二十年间的牵绊与秘密。</p>
+            <div class="meta-row"><span class="pill">年代剧</span><span class="pill">全 12 集</span><span class="pill">每周更新</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="59"><span aria-hidden="true">♥</span><span class="like-count">59</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="drama" data-title="逆光航线 职场 剧集 主演 顾亦舟">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1512070679279-8988d32161be?auto=format&fit=crop&w=800&q=80" alt="现代办公空间中的人物剪影，对应职场剧集《逆光航线》的职场氛围" loading="lazy" width="800" height="500">
+            <span class="badge">剧集</span>
+          </div>
+          <div class="film-body">
+            <h3>逆光航线</h3>
+            <p>创业团队在低谷中重整旗鼓的职场群像，主演顾亦舟以生活化的表演呈现年轻职场人的坚持。</p>
+            <div class="meta-row"><span class="pill">职场</span><span class="pill">全 24 集</span><span class="pill">已完结</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="44"><span aria-hidden="true">♥</span><span class="like-count">44</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="doc" data-title="山谷里的四季 纪录片 自然 摄影 郝麦">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=800&q=80" alt="晨雾笼罩的山谷与森林，对应自然纪录片《山谷里的四季》" loading="lazy" width="800" height="500">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="film-body">
+            <h3>山谷里的四季</h3>
+            <p>摄影师郝麦用两年时间记录一处山谷的物候更替，从春芽到冬雪，慢节奏画面在大屏上尤其耐看。</p>
+            <div class="meta-row"><span class="pill">自然纪录</span><span class="pill">6 集</span><span class="pill">4K 原片</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="67"><span aria-hidden="true">♥</span><span class="like-count">67</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="doc" data-title="手艺人的一天 纪录片 人文 城市 纪实">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80" alt="匠人在工作室里专注制作手工艺品的特写，对应人文纪录片《手艺人的一天》" loading="lazy" width="800" height="500">
+            <span class="badge">纪录片</span>
+          </div>
+          <div class="film-body">
+            <h3>手艺人的一天</h3>
+            <p>走进城市里那些仍在坚持的手工作坊，从清晨开工到夜里收工，记录手艺与日常之间的真实关系。</p>
+            <div class="meta-row"><span class="pill">人文纪录</span><span class="pill">8 集</span><span class="pill">1080P</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="38"><span aria-hidden="true">♥</span><span class="like-count">38</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="family" data-title="云朵工厂 亲子 动画 合家欢 儿童">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="孩子坐在沙发上看动画片的背影，对应亲子动画《云朵工厂》的观影场景" loading="lazy" width="800" height="500">
+            <span class="badge">亲子动画</span>
+          </div>
+          <div class="film-body">
+            <h3>云朵工厂</h3>
+            <p>一座会做云朵的小工厂，一个想要雨水的女孩，温暖画风与轻快配乐，适合周末午后一起观看。</p>
+            <div class="meta-row"><span class="pill">动画</span><span class="pill">92 分钟</span><span class="pill">适龄 3+</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="91"><span aria-hidden="true">♥</span><span class="like-count">91</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="film" data-cat="family" data-title="小狐狸的月光 亲子 动画 睡前 童话">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80" alt="书桌上摊开的童话绘本与台灯，对应亲子动画《小狐狸的月光》的睡前故事氛围" loading="lazy" width="800" height="500">
+            <span class="badge">亲子动画</span>
+          </div>
+          <div class="film-body">
+            <h3>小狐狸的月光</h3>
+            <p>睡前短篇动画合集，每集十分钟，讲述小狐狸与森林朋友之间的温柔小故事，适合陪伴孩子入睡前观看。</p>
+            <div class="meta-row"><span class="pill">睡前故事</span><span class="pill">20 集</span><span class="pill">适龄 3+</span></div>
+            <div class="film-actions">
+              <button class="mini like" type="button" data-count="53"><span aria-hidden="true">♥</span><span class="like-count">53</span></button>
+              <button class="mini fav" type="button" aria-pressed="false">☆ 想看</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyState" hidden>没有找到匹配的内容，试试更短的关键词，或切换上方标签。</p>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="process" aria-labelledby="pr-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pr-title">从开通到开播，四步完成客厅观影准备</h2>
+        <p>京东影视客厅观影方案把设备、会员与片单的准备拆成清晰步骤，通常半小时内即可完成全部设置。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>确认客厅设备</h3>
+          <p>核对电视型号与接口，选择直连大屏、电视盒子或投影方案。旧电视可通过盒子接入京东影视内容，无需更换整机。</p>
+        </article>
+        <article class="step">
+          <h3>选择会员礼包</h3>
+          <p>根据家庭观看人数与使用频率，在京东影视会员礼包中挑选周期与共享名额，家庭多端登录按提示完成绑定。</p>
+        </article>
+        <article class="step">
+          <h3>完成激活与登录</h3>
+          <p>礼包激活后进入账号，扫码即可登录电视端。进度、收藏与观看记录会跨设备同步，换设备不影响继续观看。</p>
+        </article>
+        <article class="step">
+          <h3>挑片开始播放</h3>
+          <p>从当周主推片单中挑选内容，播放前可调整清晰度与字幕语言，开启暗光模式让夜间观影更舒适。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客厅方案 -->
+  <section id="living" aria-labelledby="lv-title" style="background:#fff">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">客厅观影方案</span>
+          <h2 id="lv-title" style="font-size:clamp(1.35rem,3vw,1.9rem);margin:.6rem 0 .9rem;line-height:1.35">让光线、声音与座位一起配合那块屏</h2>
+          <p style="color:var(--ink-2);font-size:.96rem;margin:0 0 1.2rem">一套好用的京东影视客厅观影方案，不只是买一台高亮度的电视或投影。屏幕位置、环境光控制、音响摆位与坐距，都会影响最终的观看感受。下面这些细节，是我们在长期回访家庭用户后总结出的高频建议。</p>
+          <ul class="checklist">
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>坐距与屏幕尺寸</strong>：一般建议坐距为屏幕对角线的 1.5 至 2.5 倍，4K 内容可适当拉近，让细节更清晰。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>环境光控制</strong>：白天拉一层浅色纱帘即可，夜间避免大灯直射屏幕，改用侧向暖光更护眼。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>声音摆位</strong>：条形音箱放在屏幕正下方，低音单元离墙留出一点距离，人声清晰度会明显改善。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>网络环境</strong>：4K 播放建议使用有线或 5GHz 无线，路由与电视之间尽量减少墙体遮挡。</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span><span><strong>线材收纳</strong>：提前预留穿线管，避免多根线缆横穿地面，既美观也减少绊倒风险。</span></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80" alt="现代客厅里的电视墙与大屏幕，配合柔和侧光构成客厅观影方案" loading="lazy" width="900" height="620">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">关于京东影视的常见问题</h2>
+        <p>整理家庭用户在开通、观看与设备绑定过程中最常提出的疑问，点击即可展开查看。</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">京东影视会员礼包都包含哪些权益？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>礼包权益主要集中在观看本身：指定片库的点播权限、4K 超高清画质、多设备同时登录名额，以及部分新片的会员优先观看。不同周期与档位的礼包权益略有差异，下单前可在礼包详情中标明，不会捆绑与观影无关的内容。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">一台电视可以绑定几个账号？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>电视端支持在家庭设备管理中切换常用账号。使用家庭共享名额时，同一礼包下的多个家庭成员可各自登录，观看记录与收藏按账号独立保存，不会互相覆盖，方便长辈和孩子各自保留习惯。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">老电视还能用京东影视吗？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>可以。只要电视带有 HDMI 接口，外接一台电视盒子即可接入京东影视的内容与会员权益，无需更换整机。若电视本身支持智能系统，也可直接安装客户端，视系统版本而定。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">播放出现卡顿该怎么处理？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>先观察播放器的自动调速是否已切到较流畅的档位；若持续卡顿，检查路由器与电视之间的遮挡，优先改用 5GHz 无线或有线连接。晚高峰时段可关闭家中其他占用带宽的设备，多数情况即可恢复流畅。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">如何控制孩子在家观看的时间？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>在账号设置中可开启儿童模式，限定可访问的片单与单次观看时长，并开启每 60 分钟的休息提醒。家长还可为孩子的账号单独设置弱光护眼，减少长时间观看带来的视觉疲劳。</p></div>
+        </div>
+        <div class="faq">
+          <button class="faq-q" type="button" aria-expanded="false">礼包激活后权益多久生效？
+            <span class="sign" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>激活成功后权益通常即时生效，若遇系统同步延迟，重新进入账号刷新即可。若长时间未显示会员标识，可通过服务入口提交处理进度查询，通常会给出明确的排查方向。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2 id="cta-title">今晚，就从一份京东影视片单开始</h2>
+        <p>选出适合家人的那部片，把客厅灯光调暗一档，让大屏与声音一起进入状态。京东影视持续更新片单与会员权益，陪你度过每一个想好好看场电影的夜晚。</p>
+        <a class="btn btn-ghost" href="#playlist">回到精选片单</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="dot" aria-hidden="true"></span>京东影视</div>
+        <p>京东影视专注家庭客厅观影体验，提供精选片单、京东影视会员礼包与京东影视客厅观影方案，让大屏内容更好找、更好看。</p>
+      </div>
+      <div class="foot-col">
+        <h3>内容导航</h3>
+        <ul>
+          <li><a href="#advantages">品牌优势</a></li>
+          <li><a href="#playlist">精选片单</a></li>
+          <li><a href="#process">观影流程</a></li>
+          <li><a href="#living">客厅方案</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>观影场景</h3>
+        <ul>
+          <li><a href="#playlist">周末亲子专场</a></li>
+          <li><a href="#playlist">深夜独享片单</a></li>
+          <li><a href="#playlist">朋友聚会推荐</a></li>
+          <li><a href="#playlist">长辈怀旧专题</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#process">激活与登录</a></li>
+          <li><a href="#living">设备与网络</a></li>
+          <li><a href="#faq">儿童观看管理</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 京东影视 · 家庭大屏观影服务</span>
+      <span>内容与片单信息以实际页面展示为准</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://example.com/#website",
+      "name":"京东影视",
+      "url":"https://example.com/",
+      "inLanguage":"zh-CN",
+      "description":"京东影视是面向家庭客厅的影视观影与会员礼包服务，提供片单推荐、会员权益、设备联动与客厅改造建议。"
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://example.com/#org",
+      "name":"京东影视",
+      "url":"https://example.com/",
+      "slogan":"把客厅变成家庭影院的那一块屏"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"京东影视会员礼包都包含哪些权益？","acceptedAnswer":{"@type":"Answer","text":"礼包权益主要包括指定片库点播权限、4K 超高清画质、多设备同时登录名额与部分新片的会员优先观看。"}},
+        {"@type":"Question","name":"一台电视可以绑定几个账号？","acceptedAnswer":{"@type":"Answer","text":"电视端支持在家庭设备管理中切换常用账号，家庭共享名额下的多个成员可各自登录，观看记录与收藏按账号独立保存。"}},
+        {"@type":"Question","name":"老电视还能用京东影视吗？","acceptedAnswer":{"@type":"Answer","text":"只要电视带有 HDMI 接口，外接电视盒子即可接入京东影视的内容与会员权益，无需更换整机。"}},
+        {"@type":"Question","name":"播放出现卡顿该怎么处理？","acceptedAnswer":{"@type":"Answer","text":"可先查看自动调速档位，检查路由与电视之间的遮挡，优先使用 5GHz 无线或有线连接，并关闭其他占用带宽的设备。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航' : '展开导航');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.setAttribute('aria-label','展开导航');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var films = Array.prototype.slice.call(document.querySelectorAll('#filmGrid .film'));
+  var searchInput = document.getElementById('filmSearch');
+  var emptyState = document.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    films.forEach(function(f){
+      var catOk = (currentFilter === 'all') || (f.dataset.cat === currentFilter);
+      var text = (f.dataset.title + ' ' + f.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      f.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){
+        c.classList.remove('is-active');
+        c.setAttribute('aria-pressed','false');
+      });
+      chip.classList.add('is-active');
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.querySelectorAll('.film .like').forEach(function(btn){
+    btn.setAttribute('aria-pressed','false');
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var base = parseInt(btn.dataset.count, 10);
+      var on = btn.classList.toggle('is-on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      countEl.textContent = on ? (base + 1) : base;
+    });
+  });
+
+  document.querySelectorAll('.film .fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('is-on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '★ 已想看' : '☆ 想看';
+      showToast(on ? '已加入想看片单' : '已从想看片单移除');
+    });
+  });
+
+  document.querySelectorAll('.film .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.film');
+      var title = card.querySelector('h3').textContent;
+      var link = location.origin + location.pathname + '#playlist';
+      var text = '京东影视推荐《' + title + '》' + link;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          showToast('片单链接已复制');
+        }).catch(function(){
+          showToast('复制失败，请手动复制');
+        });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); showToast('片单链接已复制'); }
+        catch(err){ showToast('复制失败，请手动复制'); }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var panel = q.nextElementSibling;
+      var open = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.classList.toggle('open', !open);
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
